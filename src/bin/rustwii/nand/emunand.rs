@@ -316,7 +316,7 @@ pub fn install_title(wad: &str, emunand: &str, override_meta: &bool, skip_hash: 
     }
 
     if wad_path.is_dir() {
-        let pattern = format!("{}/{}.wad.footer", Pattern::escape(wad_path.to_str().unwrap()), "*");
+        let pattern = format!("{}/{}.wad", Pattern::escape(wad_path.to_str().unwrap()), "*");
         let wad_files: Vec<PathBuf> = glob(&pattern)?
             .filter_map(|f| f.ok()).collect();
         if wad_files.is_empty() {
