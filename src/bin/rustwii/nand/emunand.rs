@@ -116,7 +116,9 @@ pub fn info(emunand: &str) -> Result<()> {
         if category.title_type == "00000001" {
             let mut ioses: Vec<u32> = Vec::new();
             for title in category.titles {
-                if title != "00000002" {
+                // 1-2 is the Wii Menu so that's its own thing, and 1-0 is a dummy TMD that pops up
+                // on some EmuNANDs that should be ignored because it's an entirely blank TMD.
+                if title != "00000002" && title != "00000000" {
                     ioses.push(u32::from_str_radix(&title, 16)?);
                 }
             }
